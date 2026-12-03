@@ -71,7 +71,7 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5"
           >
-            <div className="relative h-full min-h-[280px] overflow-hidden rounded-2xl border border-white/10 bg-[#0A0F20] shadow-2xl shadow-black/60">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-violet-400/20 bg-[#0A0F20] shadow-2xl shadow-violet-950/30 sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[340px]">
               <ResilientImage
                 src={PROFILE.heroGraphicSrc}
                 alt={PROFILE.heroGraphicAlt}

@@ -6,13 +6,15 @@ interface ResilientImageProps {
   alt: string;
   fallbackTitle: string;
   className?: string;
+  loading?: 'eager' | 'lazy';
 }
 
 export function ResilientImage({
   src,
   alt,
   fallbackTitle,
-  className = ''
+  className = '',
+  loading = 'eager'
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -38,7 +40,7 @@ export function ResilientImage({
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}
-      loading="eager"
+      loading={loading}
     />
   );
 }

@@ -6,6 +6,9 @@ const STORAGE_KEY = 'varsha_portfolio_custom_certifications_v1';
 
 export function Certifications() {
   const [customCertifications, setCustomCertifications] = useState<CertificationItem[]>(() => {
+    if (typeof window === 'undefined') {
+      return [];
+    }
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {

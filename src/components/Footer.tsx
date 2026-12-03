@@ -7,7 +7,7 @@ export function Footer() {
         <div>
           <a
             href="#top"
-            className="font-display text-base font-bold tracking-tight text-white hover:text-violet-300 transition-colors"
+            className="font-display text-base font-bold tracking-tight text-white hover:text-violet-300 transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
           >
             {PROFILE.name}
           </a>
@@ -21,14 +21,14 @@ export function Footer() {
             <a
               key={link.href}
               href={link.href}
-              className="text-xs font-medium text-slate-400 transition-colors hover:text-white whitespace-nowrap shrink-0"
+              className="text-xs font-medium text-slate-400 transition-colors hover:text-white whitespace-nowrap shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
             >
               {link.label}
             </a>
           ))}
           <a
             href="#contact"
-            className="text-xs font-medium text-slate-400 transition-colors hover:text-white whitespace-nowrap shrink-0"
+            className="text-xs font-medium text-slate-400 transition-colors hover:text-white whitespace-nowrap shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
           >
             Contact
           </a>

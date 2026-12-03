@@ -4,15 +4,17 @@ import { FEATURED_PROJECT } from '../data/portfolio';
 import { ResilientImage } from './ResilientImage';
 
 export function Projects() {
-  const [placeholderNotice, setPlaceholderNotice] = useState<string | null>(null);
+  const [activePlaceholder, setActivePlaceholder] = useState<'GitHub' | 'Live Demo' | null>(null);
 
   const handlePlaceholderClick = (linkType: 'GitHub' | 'Live Demo') => {
-    setPlaceholderNotice(
-      `${linkType} link placeholder — ready to be updated once the ${FEATURED_PROJECT.title} ${
-        linkType === 'GitHub' ? 'repository' : 'deployment'
-      } URL is published.`
-    );
+    setActivePlaceholder((prev) => (prev === linkType ? null : linkType));
   };
+
+  const placeholderNotice = activePlaceholder
+    ? `${activePlaceholder} link placeholder — ready to be updated once the ${FEATURED_PROJECT.title} ${
+        activePlaceholder === 'GitHub' ? 'repository' : 'deployment'
+      } URL is published.`
+    : null;
 
   return (
     <section id="projects" className="border-b border-white/[0.06] py-16 sm:py-20">
@@ -27,12 +29,13 @@ export function Projects() {
         <article className="overflow-hidden rounded-2xl border border-white/10 bg-[#0A0F20]">
           <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
             {/* Visual cover */}
-            <div className="relative min-h-[240px] border-b border-white/10 bg-[#080C1A] lg:col-span-6 lg:border-b-0 lg:border-r">
+            <div className="relative aspect-[16/10] border-b border-white/10 bg-[#080C1A] lg:col-span-6 lg:aspect-auto lg:min-h-[320px] lg:border-b-0 lg:border-r">
               <ResilientImage
                 src={FEATURED_PROJECT.imageSrc}
                 alt={FEATURED_PROJECT.imageAlt}
                 fallbackTitle={FEATURED_PROJECT.title}
                 className="h-full w-full object-cover"
+                loading="lazy"
               />
               <div
                 aria-hidden="true"
@@ -76,6 +79,7 @@ export function Projects() {
                     <button
                       type="button"
                       onClick={() => handlePlaceholderClick('GitHub')}
+                      aria-expanded={activePlaceholder === 'GitHub'}
                       className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#111731] px-4 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-violet-400/50 hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
                     >
                       <FolderGit2 className="h-4 w-4 text-violet-300" aria-hidden="true" />
@@ -97,6 +101,7 @@ export function Projects() {
                     <button
                       type="button"
                       onClick={() => handlePlaceholderClick('Live Demo')}
+                      aria-expanded={activePlaceholder === 'Live Demo'}
                       className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-violet-600/80 to-purple-600/80 px-4 py-2.5 text-sm font-medium text-white transition-all hover:from-violet-600 hover:to-purple-600 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
                     >
                       <span>Live Demo (Placeholder)</span>

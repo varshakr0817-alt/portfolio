@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Check, Copy, ExternalLink, FolderGit2, Info, Linkedin, Mail, Send } from 'lucide-react';
 import { CONTACT_INFO } from '../data/portfolio';
 
@@ -8,12 +8,24 @@ export function ContactSection() {
   const [senderName, setSenderName] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(CONTACT_INFO.email);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 2200);
     } catch {
       // Fallback: open mail client if clipboard is unavailable
       window.location.href = `mailto:${CONTACT_INFO.email}`;
@@ -52,7 +64,7 @@ export function ContactSection() {
           <div className="space-y-4 lg:col-span-5">
             {/* Email card */}
             <div className="rounded-xl border border-white/10 bg-[#0A0F20] p-5">
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex flex-wrap items-start justify-between gap-3 sm:flex-nowrap">
                 <div className="flex items-start gap-3.5 min-w-0">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-violet-400/20 bg-violet-500/10 text-violet-300">
                     <Mail className="h-5 w-5" aria-hidden="true" />

@@ -1,3 +1,6 @@
+import heroGraphicImg from '../assets/images/hero_ai_neural_graphic_1796308145448.jpg';
+import placementPrepImg from '../assets/images/placement_prep_abstract_1796308145033.jpg';
+
 export interface SkillItem {
   id: string;
   name: string;
@@ -32,7 +35,7 @@ export const PROFILE = {
     'I am an enthusiastic B.Tech student specializing in Artificial Intelligence and Machine Learning at REVA University, driven by curiosity about how intelligent systems and clean software engineering solve everyday problems.',
     'My learning focus spans core programming foundations, database management, data structures, and modern web development—building step by step through coursework, self-directed study, and practical software projects.'
   ],
-  heroGraphicSrc: '/src/assets/images/hero_ai_neural_graphic_1796308145448.jpg',
+  heroGraphicSrc: heroGraphicImg,
   heroGraphicAlt: 'Abstract 3D geometric neural network sculpture in obsidian and subtle violet light'
 };
 
@@ -66,7 +69,7 @@ export const FEATURED_PROJECT: ProjectItem = {
   subtitle: 'Student Placement Preparation Platform',
   description:
     'A student placement preparation project focused on helping students prepare for placement opportunities.',
-  imageSrc: '/src/assets/images/placement_prep_abstract_1796308145033.jpg',
+  imageSrc: placementPrepImg,
   imageAlt: 'Minimalist architectural dark geometric composition representing PlacementPrep',
   githubUrl: null,
   liveDemoUrl: null
